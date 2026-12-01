@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;700&family=Open+Sans:ital@1&display=swap');
+
+body {
+  margin: 0;
+  font-family: "Open Sans", sans-serif;
+  color: #111111;
+}
+
+.header {
+  height: 80px;
+  background-color: white;
+}
+
+.header_inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 1140px;
+  height: 80px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-family: "Montserrat", sans-serif;
+  font-size: 32px;
+  font-weight: 300;
+  color: #b3b3b3;
+  text-decoration: none;
+}
+
+.burger span {
+  display: block;
+  width: 24px;
+  height: 3px;
+  margin: 5px 0;
+  background-color: black;
+}
+
+.main {
+  position: relative;
+  overflow: hidden;
+  padding: 228px 0 60px;
+  background-color: #6dadbf;
+}
+
+.blob {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  width: 1120px;
+  height: 1000px;
+  margin-left: -560px;
+  border-radius: 50% 45% 40% 55%;
+  background-color: #aecdd8;
+}
+
+.cards {
+  position: relative;
+  display: grid;
+  grid-template-columns: 353px 353px;
+  gap: 24px;
+  justify-content: center;
+}
+
+.card {
+  padding: 20px 30px;
+  background-color: white;
+  border: 3px solid #6dadbf;
+  border-radius: 20px 0;
+}
+
+.number {
+  margin: 0;
+  font-family: "Montserrat", sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: #6dadbf;
+}
+
+.text {
+  margin: 20px 0 0;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 32px;
+  color: gray;
+}
+
+.footer {
+  padding: 16px;
+  background-color: #333333;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 25px;
+  color: white;
+}
+
+@media (max-width: 1200px) {
+  .header_inner {
+    width: auto;
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 800px) {
+  .main {
+    padding: 100px 20px 40px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .number {
+    font-size: 40px;
+  }
+
+  .text {
+    font-size: 16px;
+  }
+}
