@@ -1,0 +1,18 @@
+# Учебные работы
+
+IThub, группа 2П1.25.
+
+## XML технологии
+
+| Работа |
+|---|
+| [КТ: DTD](xml/kt1-dtd/) |
+| [КТ: XML Schema](xml/kt2-xsd/) |
+| [КТ: XSLT](xml/kt3-xslt/) |
+
+## HTML и CSS
+
+| Работа |
+|---|
+| [Машинка](html-css/car/) ([код](html-css/car/index.html), [результат](https://telir.github.io/ithub-study/html-css/car/)) |
+| [Сетка с номерами](html-css/grid-numbers/) ([код](html-css/grid-numbers/index.html), [результат](https://telir.github.io/ithub-study/html-css/grid-numbers/)) |
