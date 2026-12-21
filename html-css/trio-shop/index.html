@@ -4,23 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tri-O Shop Classic</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header class="header">
-    <a class="logo" href="#">TRI-O</a>
-    <nav class="nav">
-      <a href="#">Home</a>
-      <a href="#">Pages</a>
-      <a href="#">Shop</a>
-      <a href="#">Blog</a>
-      <a href="#">Portfolio</a>
-      <a href="#">Elements</a>
-    </nav>
-    <div class="header-icons">
-      <a class="cart" href="#">Cart <span>0</span></a>
-      <button class="burger"><span></span><span></span><span></span></button>
+    <div class="header_inner">
+      <a class="logo" href="#">TRI-O</a>
+      <nav class="nav">
+        <a href="#">Home <i class="fa fa-angle-down"></i></a>
+        <a href="#">Pages <i class="fa fa-angle-down"></i></a>
+        <a href="#">Shop <i class="fa fa-angle-down"></i></a>
+        <a href="#">Blog <i class="fa fa-angle-down"></i></a>
+        <a href="#">Portfolio <i class="fa fa-angle-down"></i></a>
+        <a href="#">Elements <i class="fa fa-angle-down"></i></a>
+      </nav>
+      <div class="header-icons">
+        <a class="cart" href="#"><i class="fa fa-shopping-cart"></i><span>2</span></a>
+        <a href="#"><i class="fa fa-bars"></i></a>
+      </div>
     </div>
   </header>
 
@@ -37,8 +40,10 @@
     <section class="container banners">
       <a class="banner" href="#">
         <img class="banner-image" src="img/shop-cate-1.jpg" alt="Lamp">
-        <h3>Light Up!</h3>
-        <p class="price">$19.00</p>
+        <div class="banner-text">
+          <h3>Light Up!</h3>
+          <p class="price">$19.00</p>
+        </div>
       </a>
       <a class="banner banner-tall" href="#">
         <img class="banner-image" src="img/shop-cate-5.jpg" alt="Clock">
@@ -46,33 +51,39 @@
       </a>
       <a class="banner banner-right" href="#">
         <img class="banner-image" src="img/shop-cate-3.jpg" alt="Bra">
-        <h3>Women Up!</h3>
-        <p class="price">$14.00</p>
+        <div class="banner-text">
+          <h3>Women Up!</h3>
+          <p class="price">$14.00</p>
+        </div>
       </a>
       <a class="banner banner-right" href="#">
         <img class="banner-image" src="img/shop-cate-2.jpg" alt="Wooden hand">
-        <h3>Hand Up!</h3>
-        <p class="price">$19.00</p>
+        <div class="banner-text">
+          <h3>Hand Up!</h3>
+          <p class="price">$19.00</p>
+        </div>
       </a>
       <a class="banner" href="#">
         <img class="banner-image" src="img/shop-cate-4.jpg" alt="Alarm clock">
-        <span class="badge">-10%</span>
-        <h3>Wake Up!</h3>
-        <p class="price">$15.00</p>
+        <span class="badge badge-small">-30%</span>
+        <div class="banner-text">
+          <h3>Wake Up!</h3>
+          <p class="price">$19.00</p>
+        </div>
       </a>
     </section>
 
-    <section class="container features">
+    <section class="features">
       <div class="features-text">
         <h2>Features.</h2>
         <p>Our interior and fabric is filled with thousands of brilliant designs that make your projects happen. We reupholster or create new furniture, measure, construct and install custom window treatments and slipcovers, upholster walls, create all of your bedding needs and more.</p>
-        <a class="button-yellow" href="#">Purchase Trio</a>
+        <a class="button-yellow" href="#">Purchase Theme</a>
       </div>
       <article class="card">
         <img class="card-image" src="img/prod-03.jpg" alt="Bed Lamp">
         <div class="card-info">
           <h3>Bed Lamp</h3>
-          <span class="heart">♡</span>
+          <i class="fa fa-heart-o"></i>
           <p class="price">$99.85</p>
         </div>
       </article>
@@ -80,7 +91,7 @@
         <img class="card-image" src="img/prod-04.jpg" alt="Bedroom Decode">
         <div class="card-info">
           <h3>Bedroom Decode</h3>
-          <span class="heart">♡</span>
+          <i class="fa fa-heart-o"></i>
           <p class="price">$19.35</p>
         </div>
       </article>
@@ -101,46 +112,46 @@
       <div class="products-grid">
         <article class="card">
           <img class="card-image" src="img/prod-03.jpg" alt="Bed Lamp">
-          <div class="card-info"><h3>Bed Lamp</h3><span class="heart">♡</span><p class="price">$99.85</p></div>
+          <div class="card-info"><h3>Bed Lamp</h3><i class="fa fa-heart-o"></i><p class="price">$99.85</p></div>
         </article>
         <article class="card">
           <img class="card-image" src="img/prod-04.jpg" alt="Bedroom Decode">
-          <div class="card-info"><h3>Bedroom Decode</h3><span class="heart">♡</span><p class="price">$19.35</p></div>
+          <div class="card-info"><h3>Bedroom Decode</h3><i class="fa fa-heart-o"></i><p class="price">$19.35</p></div>
         </article>
         <article class="card">
           <img class="card-image" src="img/prod-09.jpg" alt="Berlin Chair">
-          <div class="card-info"><h3>Berlin Chair</h3><span class="heart">♡</span><p class="price">$29.53</p></div>
+          <div class="card-info"><h3>Berlin Chair</h3><i class="fa fa-heart-o"></i><p class="price">$29.53</p></div>
         </article>
         <article class="card">
           <img class="card-image" src="img/prod-06.jpg" alt="Reading Table">
-          <div class="card-info"><h3>Reading Table</h3><span class="heart">♡</span><p class="price">$29.53</p></div>
+          <div class="card-info"><h3>Reading Table</h3><i class="fa fa-heart-o"></i><p class="price">$29.53</p></div>
         </article>
         <article class="card">
           <img class="card-image" src="img/prod-01.jpg" alt="Mobile Case">
-          <div class="card-info"><h3>Mobile Case</h3><span class="heart">♡</span><p class="price">$29.53</p></div>
+          <div class="card-info"><h3>Mobile Case</h3><i class="fa fa-heart-o"></i><p class="price">$29.53</p></div>
         </article>
         <article class="card">
           <img class="card-image" src="img/prod-02.jpg" alt="Bedroom Decode">
-          <div class="card-info"><h3>Bedroom Decode</h3><span class="heart">♡</span><p class="price">$19.35</p></div>
+          <div class="card-info"><h3>Bedroom Decode</h3><i class="fa fa-heart-o"></i><p class="price">$19.35</p></div>
         </article>
         <article class="card">
           <img class="card-image" src="img/prod-02.jpg" alt="Berlin Chair">
-          <div class="card-info"><h3>Berlin Chair</h3><span class="heart">♡</span><p class="price">$29.53</p></div>
+          <div class="card-info"><h3>Berlin Chair</h3><i class="fa fa-heart-o"></i><p class="price">$29.53</p></div>
         </article>
         <article class="card">
           <img class="card-image" src="img/prod-03.jpg" alt="Reading Table">
-          <div class="card-info"><h3>Reading Table</h3><span class="heart">♡</span><p class="price">$29.53</p></div>
+          <div class="card-info"><h3>Reading Table</h3><i class="fa fa-heart-o"></i><p class="price">$29.53</p></div>
         </article>
         <article class="card">
           <img class="card-image" src="img/prod-07.jpg" alt="Mobile Case">
-          <div class="card-info"><h3>Mobile Case</h3><span class="heart">♡</span><p class="price">$29.53</p></div>
+          <div class="card-info"><h3>Mobile Case</h3><i class="fa fa-heart-o"></i><p class="price">$29.53</p></div>
         </article>
       </div>
       <a class="button-black" href="#">View more products</a>
     </section>
 
     <section class="brands">
-      <div class="container brands-row">
+      <div class="brands-row">
         <img src="img/brand-logo-01.png" alt="Atlanta">
         <img src="img/brand-logo-02.png" alt="Angular">
         <img src="img/brand-logo-03.png" alt="Blanch">
@@ -151,14 +162,14 @@
     </section>
   </main>
 
-  <footer class="container footer">
+  <footer class="footer">
     <p>Copyright ©2026 TRIO - All Rights Reserved.</p>
     <a class="footer-email" href="#">your@example.com</a>
     <div class="social">
-      <a href="#">f</a>
-      <a href="#">t</a>
-      <a href="#">p</a>
-      <a href="#">in</a>
+      <a href="#"><i class="fa fa-facebook"></i></a>
+      <a href="#"><i class="fa fa-twitter"></i></a>
+      <a href="#"><i class="fa fa-pinterest"></i></a>
+      <a href="#"><i class="fa fa-instagram"></i></a>
     </div>
   </footer>
 
