@@ -111,10 +111,13 @@ h2 {
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-around;
   height: 600px;
   margin: 0 40px;
-  background-color: #f1f1f1;
+  padding-left: 200px;
+  background-color: #f7f7f7;
+  background-image: url("img/shop-slide-1.jpg");
+  background-position: right;
+  background-size: cover;
 }
 
 .hero h1 {
@@ -131,13 +134,6 @@ h2 {
   text-transform: uppercase;
   color: #ebb14e;
   border-bottom: 1px solid #ebb14e;
-}
-
-.hero-image {
-  width: 260px;
-  height: 440px;
-  border-radius: 8px;
-  background: linear-gradient(#e5d3bd, #c9a882);
 }
 
 .dots {
@@ -177,8 +173,26 @@ h2 {
   background-color: #f1f1f1;
 }
 
+.banner-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .banner h3 {
+  position: relative;
   font-size: 18px;
+}
+
+.banner .price {
+  position: relative;
+}
+
+.banner-right {
+  align-items: flex-end;
 }
 
 .banner-tall {
@@ -231,8 +245,8 @@ h2 {
 }
 
 .card-image {
-  height: 300px;
-  background-color: #f1f1f1;
+  display: block;
+  width: 100%;
 }
 
 .card-info {
@@ -326,14 +340,6 @@ h2 {
   margin-top: 0;
 }
 
-.brands-row span {
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #222222;
-}
-
 .footer {
   display: flex;
   justify-content: space-between;
@@ -372,6 +378,8 @@ h2 {
 
   .hero {
     margin: 0;
+    padding-left: 40px;
+    background-position: 60%;
   }
 
   .banners {
@@ -399,6 +407,7 @@ h2 {
   .brands-row {
     flex-wrap: wrap;
     justify-content: space-around;
+    gap: 30px;
     height: auto;
     padding: 50px 0;
   }
@@ -418,16 +427,12 @@ h2 {
   }
 
   .hero {
-    flex-direction: column;
-    justify-content: center;
-    height: auto;
-    padding: 60px 20px 70px;
-  }
-
-  .hero-image {
-    width: 160px;
-    height: 260px;
-    margin-top: 30px;
+    align-items: flex-start;
+    height: 540px;
+    padding: 40px 20px 0;
+    background-position: 85% bottom;
+    background-size: 800px;
+    background-repeat: no-repeat;
   }
 
   .banners {
