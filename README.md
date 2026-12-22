@@ -9,6 +9,7 @@ IThub, группа 2П1.25.
 | [КТ: DTD](xml/kt1-dtd/) |
 | [КТ: XML Schema](xml/kt2-xsd/) |
 | [КТ: XSLT](xml/kt3-xslt/) |
+| [КТ: Итог](xml/kt4-itog/) |
 
 ## HTML и CSS
 
