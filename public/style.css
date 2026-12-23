@@ -255,6 +255,45 @@ input, select, textarea {
     visibility: visible;
 }
 
+.profile {
+    max-width: 640px;
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--card-bg);
+}
+
+.profile h3 {
+    margin-top: 16px;
+    font-size: 15px;
+    color: var(--muted-color);
+}
+
+.profile h3:first-child {
+    margin-top: 0;
+}
+
+.profile p {
+    padding: 6px;
+    border-radius: 6px;
+    cursor: text;
+}
+
+.profile p:hover {
+    background: var(--main-bg-color);
+}
+
+.profile p:empty::before {
+    content: "Не заполнено";
+    color: var(--muted-color);
+}
+
+.profile input,
+.profile textarea {
+    width: 100%;
+}
+
 .form {
     display: grid;
     gap: 14px;
@@ -373,6 +412,14 @@ ul {
 
 .form input:not(:placeholder-shown):invalid + .hint {
     display: block;
+}
+
+.counter {
+    color: #f2cf63;
+}
+
+.login-result {
+    font-weight: 600;
 }
 
 @media (max-width: 1024px) {

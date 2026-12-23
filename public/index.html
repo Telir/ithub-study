@@ -18,7 +18,9 @@
                 <a href="#week">Игра недели</a>
                 <a href="#rules">Как это работает</a>
                 <a href="#login">Вход</a>
+                <a href="#profile">Профиль</a>
             </nav>
+            <span class="counter" id="counter">Выбрано игр: 0</span>
             <label class="theme-button" for="theme-toggle" title="Светлая или тёмная тема"></label>
         </header>
 
@@ -30,7 +32,7 @@
 
             <section id="catalog">
                 <h2>Каталог</h2>
-                <div class="products">
+                <div class="products" id="games">
                     <article class="product-card">
                         <img src="images/uno.svg" alt="Коробка игры «Уно»" width="400" height="260">
                         <div class="product-body">
@@ -153,7 +155,8 @@
 
             <section id="login">
                 <h2>Вход</h2>
-                <form class="form">
+                <p class="muted">Для проверки: demo@igroteka.ru, пароль demo1234</p>
+                <form class="form" id="login-form">
                     <label>Почта
                         <input type="email" name="email" placeholder="name@mail.ru" required>
                         <span class="hint">Почта должна быть вида name@mail.ru</span>
@@ -163,7 +166,21 @@
                         <span class="hint">Пароль не короче 6 символов</span>
                     </label>
                     <button class="button">Войти</button>
+                    <p class="login-result" id="login-result" role="status"></p>
                 </form>
+            </section>
+
+            <section id="profile">
+                <h2>Мой профиль</h2>
+                <p class="muted">Дважды щёлкните по тексту, чтобы изменить его. Enter или щелчок мимо поля сохраняет.</p>
+                <div class="profile" id="profile-fields">
+                    <h3>Обо мне</h3>
+                    <p data-field="about" data-multiline>Беру игры для вечеров с друзьями.</p>
+                    <h3>Город</h3>
+                    <p data-field="city">Химки</p>
+                    <h3>Профессия</h3>
+                    <p data-field="profession">Студент</p>
+                </div>
             </section>
         </main>
 
@@ -171,5 +188,6 @@
             <p>ИгроТека, 2026. Учебный проект Матвея Мощенко, 2П1.25</p>
         </footer>
     </div>
+    <script src="script.js"></script>
 </body>
 </html>
