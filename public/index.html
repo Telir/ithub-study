@@ -20,7 +20,6 @@
                 <a href="#login">Вход</a>
                 <a href="#profile">Профиль</a>
             </nav>
-            <span class="counter" id="counter">Выбрано игр: 0</span>
             <label class="theme-button" for="theme-toggle" title="Светлая или тёмная тема"></label>
         </header>
 
@@ -32,80 +31,7 @@
 
             <section id="catalog">
                 <h2>Каталог</h2>
-                <div class="products" id="games">
-                    <article class="product-card">
-                        <img src="images/uno.svg" alt="Коробка игры «Уно»" width="400" height="260">
-                        <div class="product-body">
-                            <h3>Уно</h3>
-                            <p class="muted">Семейная, игроков: 2–10, 20 мин</p>
-                            <p class="price">50 ₽ за сутки</p>
-                            <button class="button">Взять в аренду</button>
-                        </div>
-                    </article>
-                    <article class="product-card">
-                        <img src="images/train.svg" alt="Коробка игры «Ticket to Ride»" width="400" height="260">
-                        <div class="product-body">
-                            <h3>Ticket to Ride</h3>
-                            <p class="muted">Стратегия, игроков: 2–5, 60 мин</p>
-                            <p class="price">160 ₽ за сутки</p>
-                            <button class="button">Взять в аренду</button>
-                        </div>
-                    </article>
-                    <article class="product-card">
-                        <img src="images/chess.svg" alt="Коробка игры «Шахматы»" width="400" height="260">
-                        <div class="product-body">
-                            <h3>Шахматы</h3>
-                            <p class="muted">Классика, игроков: 2, 60 мин</p>
-                            <p class="price">60 ₽ за сутки</p>
-                            <button class="button">Взять в аренду</button>
-                        </div>
-                    </article>
-                    <article class="product-card">
-                        <img src="images/jenga.svg" alt="Коробка игры «Дженга»" width="400" height="260">
-                        <div class="product-body">
-                            <h3>Дженга</h3>
-                            <p class="muted">На ловкость, игроков: 2–8, 15 мин</p>
-                            <p class="price">70 ₽ за сутки</p>
-                            <button class="button">Взять в аренду</button>
-                        </div>
-                    </article>
-                    <article class="product-card">
-                        <img src="images/imaginarium.svg" alt="Коробка игры «Имаджинариум»" width="400" height="260">
-                        <div class="product-body">
-                            <h3>Имаджинариум</h3>
-                            <p class="muted">Для компании, игроков: 4–7, 60 мин</p>
-                            <p class="price">110 ₽ за сутки</p>
-                            <button class="button">Взять в аренду</button>
-                        </div>
-                    </article>
-                    <article class="product-card">
-                        <img src="images/codenames.svg" alt="Коробка игры «Кодовые имена»" width="400" height="260">
-                        <div class="product-body">
-                            <h3>Кодовые имена</h3>
-                            <p class="muted">Для компании, игроков: 4–8, 20 мин</p>
-                            <p class="price">90 ₽ за сутки</p>
-                            <button class="button">Взять в аренду</button>
-                        </div>
-                    </article>
-                    <article class="product-card">
-                        <img src="images/catan.svg" alt="Коробка игры «Колонизаторы»" width="400" height="260">
-                        <div class="product-body">
-                            <h3>Колонизаторы</h3>
-                            <p class="muted">Стратегия, игроков: 3–4, 90 мин</p>
-                            <p class="price">150 ₽ за сутки</p>
-                            <button class="button">Взять в аренду</button>
-                        </div>
-                    </article>
-                    <article class="product-card">
-                        <img src="images/carcassonne.svg" alt="Коробка игры «Каркассон»" width="400" height="260">
-                        <div class="product-body">
-                            <h3>Каркассон</h3>
-                            <p class="muted">Семейная, игроков: 2–5, 45 мин</p>
-                            <p class="price">120 ₽ за сутки</p>
-                            <button class="button">Взять в аренду</button>
-                        </div>
-                    </article>
-                </div>
+                <div class="products" id="games"></div>
             </section>
 
             <section id="week">
@@ -170,16 +96,16 @@
                 </form>
             </section>
 
-            <section id="profile">
+            <section id="profile" hidden>
                 <h2>Мой профиль</h2>
                 <p class="muted">Дважды щёлкните по тексту, чтобы изменить его. Enter или щелчок мимо поля сохраняет.</p>
                 <div class="profile" id="profile-fields">
                     <h3>Обо мне</h3>
-                    <p data-field="about" data-multiline>Беру игры для вечеров с друзьями.</p>
+                    <p data-field="about" data-multiline></p>
                     <h3>Город</h3>
-                    <p data-field="city">Химки</p>
+                    <p data-field="city"></p>
                     <h3>Профессия</h3>
-                    <p data-field="profession">Студент</p>
+                    <p data-field="profession"></p>
                 </div>
             </section>
         </main>
