@@ -1,0 +1,4 @@
+my_app.db
+secret.key
+__pycache__/
+venv/
