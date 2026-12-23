@@ -12,93 +12,52 @@
 
     <div class="page">
         <header class="header">
-            <a class="logo" href="#top">Игро<span>Тека</span></a>
+            <a class="logo" href="#catalog">Игро<span>Тека</span></a>
             <nav class="nav">
                 <a href="#catalog">Каталог</a>
-                <a href="#week">Игра недели</a>
-                <a href="#rules">Как это работает</a>
-                <a href="#login">Вход</a>
+                <a href="#my-games">Мои игры</a>
+                <a href="#rentals">Мои аренды</a>
                 <a href="#profile">Профиль</a>
             </nav>
             <label class="theme-button" for="theme-toggle" title="Светлая или тёмная тема"></label>
+            <button class="button button-light" id="login-button">Войти</button>
         </header>
 
-        <main id="top">
-            <section class="hero">
-                <h1>Настольные игры напрокат у соседей</h1>
-                <p>Коробка стоит 2–5 тысяч, а играют в неё пару вечеров. Возьмите игру на выходные или сдайте свою.</p>
-            </section>
+        <main>
+            <section id="catalog" class="view">
+                <div class="hero">
+                    <h1>Настольные игры напрокат у соседей</h1>
+                    <p>Коробка стоит 2–5 тысяч, а играют в неё пару вечеров. Возьмите игру на выходные или сдайте свою.</p>
+                </div>
 
-            <section id="catalog">
-                <h2>Каталог</h2>
+                <form class="filters" id="filters">
+                    <input type="search" name="search" placeholder="Найти игру" aria-label="Поиск по названию">
+                    <select name="category" aria-label="Жанр">
+                        <option value="">Все жанры</option>
+                    </select>
+                    <input type="number" name="players" min="1" max="20" placeholder="Сколько вас" aria-label="Число игроков">
+                    <button class="button button-light" type="reset">Сбросить</button>
+                </form>
+
                 <div class="products" id="games"></div>
             </section>
 
-            <section id="week">
-                <h2>Игра недели</h2>
-                <article class="product-card product-week">
-                    <img src="images/carcassonne.svg" alt="Коробка игры «Каркассон»" width="400" height="260">
-                    <div class="product-body">
-                        <h3>Каркассон</h3>
-                        <p class="price">120 ₽ за сутки
-                            <span class="tooltip" tabindex="0">?<span class="tooltip-text">Цена включает НДС, залог не нужен</span></span>
-                        </p>
-                        <div class="tabs">
-                            <input type="radio" name="tab" id="tab-about" checked>
-                            <label for="tab-about">Описание</label>
-                            <input type="radio" name="tab" id="tab-specs">
-                            <label for="tab-specs">Характеристики</label>
-                            <input type="radio" name="tab" id="tab-reviews">
-                            <label for="tab-reviews">Отзывы</label>
-                            <div class="tab-content content-about">
-                                <p>Игроки по очереди выкладывают квадраты местности и строят города, дороги и поля. Правила объясняются за пять минут.</p>
-                            </div>
-                            <div class="tab-content content-specs">
-                                <ul>
-                                    <li>Жанр: семейная</li>
-                                    <li>Игроков: 2–5</li>
-                                    <li>Партия: 45 минут</li>
-                                    <li>Состояние: все детали на месте</li>
-                                </ul>
-                            </div>
-                            <div class="tab-content content-reviews">
-                                <p>Анна: «Разобрались за один вечер, играли всей семьёй»</p>
-                            </div>
-                        </div>
-                        <button class="button">Взять в аренду</button>
-                    </div>
-                </article>
+            <section id="my-games" class="view" hidden>
+                <div class="section-head">
+                    <h2>Мои игры</h2>
+                    <button class="button" id="add-game">Добавить игру</button>
+                </div>
+                <div class="products" id="own-games"></div>
             </section>
 
-            <section id="rules">
-                <h2>Как это работает</h2>
-                <ol>
-                    <li>Выберите игру и дни, на которые она нужна.</li>
-                    <li>Заберите коробку у соседа и заплатите ему за сутки проката.</li>
-                    <li>Верните игру в срок и оставьте отзыв.</li>
-                </ol>
+            <section id="rentals" class="view" hidden>
+                <h2>Мои аренды</h2>
+                <div class="rentals" id="rental-list"></div>
             </section>
 
-            <section id="login">
-                <h2>Вход</h2>
-                <p class="muted">Для проверки: demo@igroteka.ru, пароль demo1234</p>
-                <form class="form" id="login-form">
-                    <label>Почта
-                        <input type="email" name="email" placeholder="name@mail.ru" required>
-                        <span class="hint">Почта должна быть вида name@mail.ru</span>
-                    </label>
-                    <label>Пароль
-                        <input type="password" name="password" placeholder="Не короче 6 символов" minlength="6" required>
-                        <span class="hint">Пароль не короче 6 символов</span>
-                    </label>
-                    <button class="button">Войти</button>
-                    <p class="login-result" id="login-result" role="status"></p>
-                </form>
-            </section>
-
-            <section id="profile" hidden>
-                <h2>Мой профиль</h2>
-                <p class="muted">Дважды щёлкните по тексту, чтобы изменить его. Enter или щелчок мимо поля сохраняет.</p>
+            <section id="profile" class="view" hidden>
+                <h2 id="profile-name"></h2>
+                <p class="muted">Дважды щёлкните по тексту, чтобы изменить его. Enter сохраняет.</p>
                 <div class="profile" id="profile-fields">
                     <h3>Обо мне</h3>
                     <p data-field="about" data-multiline></p>
@@ -114,6 +73,50 @@
             <p>ИгроТека, 2026. Учебный проект Матвея Мощенко, 2П1.25</p>
         </footer>
     </div>
+
+    <dialog id="game-dialog" class="dialog dialog-wide"></dialog>
+
+    <dialog id="form-dialog" class="dialog">
+        <form id="game-form" class="form">
+            <h2 id="form-title"></h2>
+            <label>Название <input name="title" maxlength="100" required></label>
+            <label>Описание <textarea name="description" rows="3" maxlength="1000" required></textarea></label>
+            <label>Жанр <select name="category_id" required></select></label>
+            <div class="form-row">
+                <label>Игроков от <input type="number" name="min_players" min="1" max="20" value="2" required></label>
+                <label>Игроков до <input type="number" name="max_players" min="1" max="20" value="4" required></label>
+            </div>
+            <div class="form-row">
+                <label>Минут на партию <input type="number" name="minutes" min="5" max="600" value="45" required></label>
+                <label>Цена за сутки, ₽ <input type="number" name="price_per_day" min="1" max="10000" value="100" required></label>
+            </div>
+            <fieldset class="covers" id="covers">
+                <legend>Обложка</legend>
+            </fieldset>
+            <p class="error" role="alert"></p>
+            <div class="form-actions">
+                <button class="button">Сохранить</button>
+                <button class="button button-light" type="button" data-close>Отмена</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="login-dialog" class="dialog">
+        <form id="login-form" class="form">
+            <h2 id="login-title">Вход</h2>
+            <label id="name-label" hidden>Имя <input name="name" maxlength="100" disabled required></label>
+            <label>Почта <input type="email" name="email" autocomplete="email" required></label>
+            <label>Пароль <input type="password" name="password" minlength="6" autocomplete="current-password" required></label>
+            <p class="error" role="alert"></p>
+            <div class="form-actions">
+                <button class="button" id="login-submit">Войти</button>
+                <button class="button button-light" type="button" id="login-switch">Регистрация</button>
+                <button class="button button-light" type="button" data-close>Отмена</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div id="message" class="message" role="status"></div>
     <script src="script.js"></script>
 </body>
 </html>
