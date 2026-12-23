@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ИгроТека — настольные игры напрокат у соседей</title>
+    <link rel="icon" href="images/box.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <input type="checkbox" id="theme-toggle" class="theme-toggle">
+
+    <div class="page">
+        <header class="header">
+            <a class="logo" href="#top">Игро<span>Тека</span></a>
+            <nav class="nav">
+                <a href="#catalog">Каталог</a>
+                <a href="#week">Игра недели</a>
+                <a href="#rules">Как это работает</a>
+                <a href="#login">Вход</a>
+                <a href="#profile">Профиль</a>
+            </nav>
+            <label class="theme-button" for="theme-toggle" title="Светлая или тёмная тема"></label>
+        </header>
+
+        <main id="top">
+            <section class="hero">
+                <h1>Настольные игры напрокат у соседей</h1>
+                <p>Коробка стоит 2–5 тысяч, а играют в неё пару вечеров. Возьмите игру на выходные или сдайте свою.</p>
+            </section>
+
+            <section id="catalog">
+                <h2>Каталог</h2>
+                <div class="products" id="games"></div>
+            </section>
+
+            <section id="week">
+                <h2>Игра недели</h2>
+                <article class="product-card product-week">
+                    <img src="images/carcassonne.svg" alt="Коробка игры «Каркассон»" width="400" height="260">
+                    <div class="product-body">
+                        <h3>Каркассон</h3>
+                        <p class="price">120 ₽ за сутки
+                            <span class="tooltip" tabindex="0">?<span class="tooltip-text">Цена включает НДС, залог не нужен</span></span>
+                        </p>
+                        <div class="tabs">
+                            <input type="radio" name="tab" id="tab-about" checked>
+                            <label for="tab-about">Описание</label>
+                            <input type="radio" name="tab" id="tab-specs">
+                            <label for="tab-specs">Характеристики</label>
+                            <input type="radio" name="tab" id="tab-reviews">
+                            <label for="tab-reviews">Отзывы</label>
+                            <div class="tab-content content-about">
+                                <p>Игроки по очереди выкладывают квадраты местности и строят города, дороги и поля. Правила объясняются за пять минут.</p>
+                            </div>
+                            <div class="tab-content content-specs">
+                                <ul>
+                                    <li>Жанр: семейная</li>
+                                    <li>Игроков: 2–5</li>
+                                    <li>Партия: 45 минут</li>
+                                    <li>Состояние: все детали на месте</li>
+                                </ul>
+                            </div>
+                            <div class="tab-content content-reviews">
+                                <p>Анна: «Разобрались за один вечер, играли всей семьёй»</p>
+                            </div>
+                        </div>
+                        <button class="button">Взять в аренду</button>
+                    </div>
+                </article>
+            </section>
+
+            <section id="rules">
+                <h2>Как это работает</h2>
+                <ol>
+                    <li>Выберите игру и дни, на которые она нужна.</li>
+                    <li>Заберите коробку у соседа и заплатите ему за сутки проката.</li>
+                    <li>Верните игру в срок и оставьте отзыв.</li>
+                </ol>
+            </section>
+
+            <section id="login">
+                <h2>Вход</h2>
+                <p class="muted">Для проверки: demo@igroteka.ru, пароль demo1234</p>
+                <form class="form" id="login-form">
+                    <label>Почта
+                        <input type="email" name="email" placeholder="name@mail.ru" required>
+                        <span class="hint">Почта должна быть вида name@mail.ru</span>
+                    </label>
+                    <label>Пароль
+                        <input type="password" name="password" placeholder="Не короче 6 символов" minlength="6" required>
+                        <span class="hint">Пароль не короче 6 символов</span>
+                    </label>
+                    <button class="button">Войти</button>
+                    <p class="login-result" id="login-result" role="status"></p>
+                </form>
+            </section>
+
+            <section id="profile" hidden>
+                <h2>Мой профиль</h2>
+                <p class="muted">Дважды щёлкните по тексту, чтобы изменить его. Enter или щелчок мимо поля сохраняет.</p>
+                <div class="profile" id="profile-fields">
+                    <h3>Обо мне</h3>
+                    <p data-field="about" data-multiline></p>
+                    <h3>Город</h3>
+                    <p data-field="city"></p>
+                    <h3>Профессия</h3>
+                    <p data-field="profession"></p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>ИгроТека, 2026. Учебный проект Матвея Мощенко, 2П1.25</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

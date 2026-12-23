@@ -1,0 +1,74 @@
+[
+    {
+        "id": 1,
+        "title": "Каркассон",
+        "category": "Семейная",
+        "players": "2–5",
+        "minutes": 45,
+        "price_per_day": 120,
+        "image": "carcassonne.svg"
+    },
+    {
+        "id": 2,
+        "title": "Колонизаторы",
+        "category": "Стратегия",
+        "players": "3–4",
+        "minutes": 90,
+        "price_per_day": 150,
+        "image": "catan.svg"
+    },
+    {
+        "id": 3,
+        "title": "Кодовые имена",
+        "category": "Для компании",
+        "players": "4–8",
+        "minutes": 20,
+        "price_per_day": 90,
+        "image": "codenames.svg"
+    },
+    {
+        "id": 4,
+        "title": "Имаджинариум",
+        "category": "Для компании",
+        "players": "4–7",
+        "minutes": 60,
+        "price_per_day": 110,
+        "image": "imaginarium.svg"
+    },
+    {
+        "id": 5,
+        "title": "Дженга",
+        "category": "На ловкость",
+        "players": "2–8",
+        "minutes": 15,
+        "price_per_day": 70,
+        "image": "jenga.svg"
+    },
+    {
+        "id": 6,
+        "title": "Шахматы",
+        "category": "Классика",
+        "players": "2",
+        "minutes": 60,
+        "price_per_day": 60,
+        "image": "chess.svg"
+    },
+    {
+        "id": 7,
+        "title": "Ticket to Ride",
+        "category": "Стратегия",
+        "players": "2–5",
+        "minutes": 60,
+        "price_per_day": 160,
+        "image": "train.svg"
+    },
+    {
+        "id": 8,
+        "title": "Уно",
+        "category": "Семейная",
+        "players": "2–10",
+        "minutes": 20,
+        "price_per_day": 50,
+        "image": "uno.svg"
+    }
+]
