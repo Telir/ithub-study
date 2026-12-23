@@ -465,6 +465,18 @@ input, select, textarea {
     display: none;
 }
 
+.dialog-close {
+    margin-top: 16px;
+}
+
+.dialog h2:focus {
+    outline: none;
+}
+
+.products > .muted {
+    grid-column: 1 / -1;
+}
+
 .details {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -475,6 +487,10 @@ input, select, textarea {
     display: flex;
     flex-direction: column;
     gap: 12px;
+}
+
+.details .price {
+    margin-top: 0;
 }
 
 .details img {

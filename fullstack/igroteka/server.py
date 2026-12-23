@@ -220,7 +220,8 @@ def delete_game(game_id):
 @app.post("/api/games/<int:game_id>/reviews")
 @login_required
 def save_review(game_id):
-    find_game(game_id)
+    if find_game(game_id)["owner_id"] == g.user["id"]:
+        raise ApiError(400, "Нельзя оставить отзыв о своей игре")
     data = read_json()
     database.save_review(
         game_id,

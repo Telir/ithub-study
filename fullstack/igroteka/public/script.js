@@ -12,6 +12,7 @@ const filters = find("#filters");
 let user = null;
 let editedGameId = null;
 let isRegistration = false;
+let afterLogin = null;
 
 function escapeHtml(value) {
     const element = document.createElement("div");
@@ -25,6 +26,12 @@ function formatDate(value) {
 
 function today() {
     return new Date().toLocaleDateString("sv-SE");
+}
+
+function nextDay(value) {
+    const date = new Date(`${value}T00:00`);
+    date.setDate(date.getDate() + 1);
+    return date.toLocaleDateString("sv-SE");
 }
 
 function showMessage(text) {
@@ -69,12 +76,14 @@ function formatPlayers(game) {
         : `${game.min_players}–${game.max_players}`;
 }
 
-function gameCard(game, isOwn) {
+function gameCard(game) {
+    const isOwn = user !== null && game.owner_id === user.id;
     const status = game.busy_until
         ? `<span class="badge badge-busy">Занята до ${formatDate(game.busy_until)}</span>`
         : `<span class="badge">Свободна</span>`;
     const actions = isOwn
-        ? `<button class="button" data-edit="${game.id}">Изменить</button>
+        ? `<button class="button button-light" data-open="${game.id}">Открыть</button>
+           <button class="button" data-edit="${game.id}">Изменить</button>
            <button class="button button-light" data-delete="${game.id}">Удалить</button>`
         : `<button class="button" data-open="${game.id}">Взять в аренду</button>`;
     return `
@@ -85,7 +94,7 @@ function gameCard(game, isOwn) {
                 <h3>${escapeHtml(game.title)}</h3>
                 <p class="muted">${escapeHtml(game.category)}, игроков: ${formatPlayers(game)}, ${game.minutes} мин</p>
                 <p class="muted">${game.rating ? `★ ${game.rating}, отзывов: ${game.reviews_count}` : "Отзывов пока нет"}</p>
-                <p class="price">${game.price_per_day} ₽</p>
+                <p class="price">${game.price_per_day} ₽ за сутки</p>
                 <div class="card-actions">${actions}</div>
             </div>
         </article>`;
@@ -94,13 +103,13 @@ function gameCard(game, isOwn) {
 async function loadGames() {
     const query = new URLSearchParams(new FormData(filters));
     const games = await request("GET", `/games?${query}`);
-    find("#games").innerHTML = games.map(game => gameCard(game, false)).join("")
+    find("#games").innerHTML = games.map(gameCard).join("")
         || `<p class="muted">Ничего не нашлось. Попробуйте изменить фильтры.</p>`;
 }
 
 async function loadOwnGames() {
     const games = await request("GET", `/games?owner=${user.id}`);
-    find("#own-games").innerHTML = games.map(game => gameCard(game, true)).join("")
+    find("#own-games").innerHTML = games.map(gameCard).join("")
         || `<p class="muted">Вы ещё не сдаёте игры. Добавьте первую.</p>`;
 }
 
@@ -112,7 +121,7 @@ async function loadRentals() {
             <div class="rental-info">
                 <h3>${escapeHtml(rental.title)}</h3>
                 <p>${formatDate(rental.start_date)} – ${formatDate(rental.end_date)}, ${rental.total_price} ₽</p>
-                <p class="muted">Владелец: ${escapeHtml(rental.owner)}, ${escapeHtml(rental.city)}</p>
+                <p class="muted">Владелец: ${escapeHtml(rental.owner)}, ${escapeHtml(rental.city || "город не указан")}</p>
             </div>
             ${rental.status === "active"
                 ? `<button class="button" data-return="${rental.id}">Вернуть</button>
@@ -142,7 +151,8 @@ async function showView() {
         name = "catalog";
     }
     if (name !== "catalog" && !user) {
-        openLogin();
+        const target = location.hash;
+        openLogin(() => location.hash = target);
         name = "catalog";
         history.replaceState(null, "", "#catalog");
     }
@@ -163,26 +173,39 @@ async function openGame(id) {
             <span class="muted">${formatDate(review.created_at)}</span>
             <p>${escapeHtml(review.text)}</p>
         </div>`).join("") || `<p class="muted">Отзывов пока нет.</p>`;
+    const isOwn = user !== null && game.owner_id === user.id;
+    const firstDay = game.busy_until ? nextDay(game.busy_until) : today();
+    const rentalForm = isOwn ? `<p class="muted">Это ваша игра</p>` : `
+                ${game.busy_until ? `<p class="badge badge-busy">Занята до ${formatDate(game.busy_until)}</p>` : ""}
+                <form class="form" id="rental-form" data-game="${game.id}" data-price="${game.price_per_day}">
+                    <div class="form-row">
+                        <label>С какого дня <input type="date" name="start_date" min="${today()}" value="${firstDay}" required></label>
+                        <label>По какой день <input type="date" name="end_date" min="${today()}" value="${firstDay}" required></label>
+                    </div>
+                    <p id="total"></p>
+                    <p class="error" role="alert"></p>
+                    <button class="button">Взять в аренду</button>
+                </form>`;
+    const reviewForm = isOwn ? "" : `
+                <form class="form" id="review-form" data-game="${game.id}">
+                    <label>Оценка
+                        <select name="rating">
+                            <option>5</option><option>4</option><option>3</option><option>2</option><option>1</option>
+                        </select>
+                    </label>
+                    <label>Отзыв <textarea name="text" rows="2" maxlength="500" required></textarea></label>
+                    <p class="error" role="alert"></p>
+                    <div class="form-actions"><button class="button">Отправить отзыв</button></div>
+                </form>`;
     gameDialog.innerHTML = `
         <div class="details">
             <img src="images/${escapeHtml(game.image)}" alt="Коробка игры «${escapeHtml(game.title)}»">
             <div>
-                <h2>${escapeHtml(game.title)}</h2>
+                <h2 tabindex="-1" autofocus>${escapeHtml(game.title)}</h2>
                 <p class="price">${game.price_per_day} ₽ за сутки
                     <span class="tooltip" tabindex="0">?<span class="tooltip-text">Платите владельцу при встрече, залог не нужен</span></span>
                 </p>
-                <form class="form" id="rental-form" data-game="${game.id}" data-price="${game.price_per_day}">
-                    <div class="form-row">
-                        <label>С какого дня <input type="date" name="start_date" min="${today()}" value="${today()}" required></label>
-                        <label>По какой день <input type="date" name="end_date" min="${today()}" value="${today()}" required></label>
-                    </div>
-                    <p id="total"></p>
-                    <p class="error" role="alert"></p>
-                    <div class="form-actions">
-                        <button class="button">Взять в аренду</button>
-                        <button class="button button-light" type="button" data-close>Закрыть</button>
-                    </div>
-                </form>
+                ${rentalForm}
             </div>
         </div>
         <div class="tabs">
@@ -203,19 +226,13 @@ async function openGame(id) {
             </div>
             <div class="tab-content content-reviews">
                 ${reviews}
-                <form class="form" id="review-form" data-game="${game.id}">
-                    <label>Оценка
-                        <select name="rating">
-                            <option>5</option><option>4</option><option>3</option><option>2</option><option>1</option>
-                        </select>
-                    </label>
-                    <label>Отзыв <textarea name="text" rows="2" maxlength="500" required></textarea></label>
-                    <p class="error" role="alert"></p>
-                    <div class="form-actions"><button class="button">Отправить отзыв</button></div>
-                </form>
+                ${reviewForm}
             </div>
-        </div>`;
-    showTotal();
+        </div>
+        <button class="button button-light dialog-close" type="button" data-close>Закрыть</button>`;
+    if (!isOwn) {
+        showTotal();
+    }
     if (!gameDialog.open) {
         gameDialog.showModal();
     }
@@ -227,8 +244,20 @@ function showTotal() {
     find("#total").textContent = days > 0 ? `Суток: ${days}, итого ${days * form.dataset.price} ₽` : "";
 }
 
-function openLogin() {
+function setRegistration(value) {
+    isRegistration = value;
+    find("#login-title").textContent = isRegistration ? "Регистрация" : "Вход";
+    find("#login-submit").textContent = isRegistration ? "Создать аккаунт" : "Войти";
+    find("#login-switch").textContent = isRegistration ? "У меня есть аккаунт" : "Регистрация";
+    find("#name-label").hidden = !isRegistration;
+    find("#login-hint").hidden = isRegistration;
+    loginForm.elements.name.disabled = !isRegistration;
     loginForm.querySelector(".error").textContent = "";
+}
+
+function openLogin(action = showView) {
+    afterLogin = action;
+    setRegistration(false);
     loginDialog.showModal();
 }
 
@@ -265,7 +294,8 @@ handleSubmit(loginForm, async (form, data) => {
     form.reset();
     loginDialog.close();
     showMessage(`Здравствуйте, ${user.name}!`);
-    await showView();
+    await loadGames();
+    await afterLogin();
 });
 
 handleSubmit(gameForm, async (form, data) => {
@@ -276,13 +306,17 @@ handleSubmit(gameForm, async (form, data) => {
     }
     formDialog.close();
     showMessage("Игра сохранена");
-    await loadOwnGames();
+    await showView();
 });
 
 handleSubmit(gameDialog, async (form, data) => {
     if (!user) {
-        gameDialog.close();
-        openLogin();
+        openLogin(async () => {
+            const game = await request("GET", `/games/${form.dataset.game}`);
+            if (game.owner_id === user.id) {
+                await openGame(game.id);
+            }
+        });
         return;
     }
     const gameId = Number(form.dataset.game);
@@ -307,7 +341,7 @@ const buttonActions = {
         if (confirm("Удалить игру из проката?")) {
             await request("DELETE", `/games/${id}`);
             showMessage("Игра удалена");
-            await loadOwnGames();
+            await showView();
         }
     },
     return: async id => {
@@ -385,20 +419,14 @@ gameDialog.addEventListener("input", event => {
 find("#login-button").addEventListener("click", () => {
     if (user) {
         setUser(null);
-        location.hash = "#catalog";
+        history.replaceState(null, "", "#catalog");
+        showView();
     } else {
         openLogin();
     }
 });
 
-find("#login-switch").addEventListener("click", () => {
-    isRegistration = !isRegistration;
-    find("#login-title").textContent = isRegistration ? "Регистрация" : "Вход";
-    find("#login-submit").textContent = isRegistration ? "Создать аккаунт" : "Войти";
-    find("#login-switch").textContent = isRegistration ? "У меня есть аккаунт" : "Регистрация";
-    find("#name-label").hidden = !isRegistration;
-    loginForm.elements.name.disabled = !isRegistration;
-});
+find("#login-switch").addEventListener("click", () => setRegistration(!isRegistration));
 
 find("#add-game").addEventListener("click", () => openGameForm(null));
 filters.addEventListener("submit", event => event.preventDefault());
