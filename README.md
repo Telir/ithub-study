@@ -24,3 +24,4 @@ IThub, группа 2П1.25.
 | Работа |
 |---|
 | [ИгроТека](fullstack/igroteka/) |
+| [Компьютерный клуб RESPAWN](html-css/final-project/) ([код](html-css/final-project/index.html), [результат](https://telir.github.io/ithub-study/html-css/final-project/)) |
